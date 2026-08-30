@@ -1,514 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Leaked Case of Noah Bennett (AKA OGdickhole and OGterrorism)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    :root {
-      --bg: #05060a;
-      --bg-alt: #0b0f18;
-      --accent: #3cf0ff;
-      --accent-soft: rgba(60, 240, 255, 0.2);
-      --text-main: #e9edf7;
-      --text-muted: #8b93a7;
-      --danger: #ff4b6b;
-      --ok: #4bffb3;
-      --border: #1a2235;
-      --card-radius: 14px;
-      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
-      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-main);
-      background: radial-gradient(circle at top, #101528 0, #05060a 55%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 40px 16px;
-    }
-
-    .frame {
-      width: 100%;
-      max-width: 1100px;
-      background: linear-gradient(145deg, #05060a 0, #0b0f18 40%, #05060a 100%);
-      border-radius: 24px;
-      border: 1px solid #151a26;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 22px;
-      background: linear-gradient(90deg, #05060a 0, #0b0f18 60%, #05060a 100%);
-      border-bottom: 1px solid #151a26;
-    }
-
-    .top-left { display: flex; align-items: center; gap: 10px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dot.red { background: #ff5f57; }
-    .dot.yellow { background: #febc2e; }
-    .dot.green { background: #28c840; }
-
-    .top-title {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .badge {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-soft);
-      color: var(--accent);
-      background: radial-gradient(circle at top, rgba(60, 240, 255, 0.12), transparent 60%);
-    }
-
-    .content {
-      padding: 26px 26px 30px;
-      display: grid;
-      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
-      gap: 22px;
-    }
-
-    @media (max-width: 840px) {
-      .content { grid-template-columns: 1fr; }
-    }
-
-    .section {
-      background: radial-gradient(circle at top left, #101528 0, #05060a 55%);
-      border-radius: var(--card-radius);
-      border: 1px solid var(--border);
-      padding: 18px 18px 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-title {
-      font-size: 15px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .section-sub {
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 { font-size: 26px; margin-bottom: 6px; }
-
-    .tagline {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pill {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #1f2838;
-      color: var(--text-muted);
-      background: rgba(10, 14, 24, 0.9);
-    }
-
-    .pill.alert { border-color: var(--danger); color: var(--danger); }
-    .pill.ok { border-color: var(--ok); color: var(--ok); }
-
-    .grid-two {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .field-label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-value {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--text-main);
-      background: #05060a;
-      border-radius: 9px;
-      border: 1px solid #151a26;
-      padding: 7px 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .field-value span.code { color: var(--accent); }
-    .field-value span.status { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
-
-    .log {
-      font-family: var(--mono);
-      font-size: 12px;
-      background: #05060a;
-      border-radius: 9px;
-      border: 1px solid #151a26;
-      padding: 10px 11px;
-      max-height: 180px;
-      overflow: auto;
-      line-height: 1.4;
-    }
-
-    .log-line { color: var(--text-muted); }
-    .log-line strong { color: var(--accent); font-weight: 500; }
-    .log-line span.time { color: #5b6478; }
-
-    .charges-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 12px;
-    }
-
-    .charges-table th {
-      text-align: left;
-      padding: 6px 4px;
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-bottom: 1px solid #1a2235;
-    }
-
-    .charges-table td {
-      padding: 6px 4px;
-      border-bottom: 1px dashed #1a2235;
-      color: var(--text-main);
-      font-family: var(--mono);
-    }
-
-    .footer {
-      padding: 10px 22px 16px;
-      border-top: 1px solid #151a26;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .footer span.code { font-family: var(--mono); color: var(--accent); }
-    .footer span.flag { text-transform: uppercase; letter-spacing: 0.16em; }
-
-    .redact {
-      background:#000;
-      color:#000;
-      padding:2px 6px;
-      border-radius:4px;
-      display:inline-block;
-    }
-
-    .side-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .side-block {
-      background: #05060a;
-      border-radius: 11px;
-      border: 1px solid #151a26;
-      padding: 10px 11px 11px;
-    }
-
-    .side-title {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .side-list {
-      list-style: none;
-      font-size: 12px;
-      color: var(--text-main);
-    }
-
-    .side-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 3px 0;
-      border-bottom: 1px dashed #151a26;
-    }
-
-    .side-list li:last-child { border-bottom: none; }
-    .side-list span.label {
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-size: 10px;
-    }
-    .side-list span.value { font-family: var(--mono); }
-  </style>
+<meta charset="UTF-8">
+<title>Case of Noah Bennett (AKA OGdickhole and OGterrorism)</title>
+<style>
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", serif;
+    padding: 40px 60px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .redact {
+    background: #000;
+    color: #000;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .section {
+    margin-bottom: 40px;
+  }
+  .charges-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .charges-table th {
+    text-align: left;
+    padding: 6px;
+    border-bottom: 2px solid #000;
+  }
+  .charges-table td {
+    padding: 6px;
+    border-bottom: 1px solid #000;
+  }
+  .header-line {
+    width: 100%;
+    height: 2px;
+    background: #000;
+    margin: 20px 0;
+  }
+</style>
 </head>
 <body>
-  <div class="frame">
-    <div class="top-bar">
-      <div class="top-left">
-        <div class="dot red"></div>
-        <div class="dot yellow"></div>
-        <div class="dot green"></div>
-        <span class="top-title">LEO CASE FILE — DIGITAL OPERATIONS UNIT</span>
-      </div>
-      <span class="badge">CONFIDENTIAL · LEVEL 3</span>
-    </div>
 
-    <div class="content">
-      <!-- Main case section -->
-      <div class="section">
-        <div class="section-header">
-          <div>
-            <div class="section-title">Subject overview</div>
-            <div class="section-sub">Profile snapshot</div>
-          </div>
-          <div class="pill alert">Status: Under active review</div>
-        </div>
+<h1>Digital Operations Unit — White Paper</h1>
+<div class="header-line"></div>
 
-        <h1>Subject: <span class="redact">███████████████████</span></h1>
-        <p class="tagline">
-          This case file contains redacted information pertaining to a monitored digital identity.
-          Several identifiers have been withheld under <span class="redact">████████████</span> classification.
-        </p>
+<h2>Case File: DO‑███‑2026‑███</h2>
+<h3>Subject: <span class="redact">███████████████████</span></h3>
 
-        <div class="pill-row">
-          <div class="pill">Age: <span class="redact">██████</span></div>
-          <div class="pill">Primary Platform: Telegram</div>
-          <div class="pill">Risk Tier: High</div>
-          <div class="pill ok">Traceability: Under assessment</div>
-        </div>
+<div class="section">
+<h2>Executive Summary</h2>
+<p>
+This white paper outlines the behavioral patterns, digital activity, and operational inconsistencies 
+associated with the subject known internally as <span class="redact">██████████</span>. 
+Although the subject publicly presents himself as a protector — someone who intervenes in online extortion cases 
+and claims to “help victims escape dangerous actors” — internal analysis suggests a contradictory pattern. 
+Evidence indicates that the subject has engaged in both sides of the extortion dynamic, targeting not only 
+extortionists but also innocent individuals he previously claimed to assist.
+</p>
 
-        <div class="grid-two">
-          <div>
-            <div class="field-label">Known Aliases</div>
-            <div class="field-value">
-              <span class="code">
-                <span class="redact">██████</span>, 
-                <span class="redact">██████</span>, 
-                <span class="redact">████████</span>
-              </span>
-              <span class="status">Unverified</span>
-            </div>
-          </div>
-          <div>
-            <div class="field-label">Observed Groups</div>
-            <div class="field-value">
-              <span class="code">920, 3013, FPEDS, AE, P.T.I, CIA, FEDNATION</span>
-              <span class="status">Monitoring</span>
-            </div>
-          </div>
-        </div>
+<p>
+The subject’s operational footprint spans multiple encrypted platforms, primarily Telegram, where he utilizes 
+aggressive deletion practices to eliminate message history, media, and transactional logs. This behavior 
+significantly complicates forensic reconstruction and is believed to be intentional. The subject frequently 
+asserts that “nothing can be proven,” citing Telegram’s ephemeral nature and his own deletion habits.
+</p>
 
-        <div style="margin-top: 16px;">
-          <div class="field-label">Activity log (sample)</div>
-          <div class="log">
-            <div class="log-line">
-              <span class="time">2026-08-30 19:12:04</span> ·
-              <strong>SESSION INIT</strong> · Encrypted channel opened · Endpoint: mobile/desktop hybrid
-            </div>
-            <div class="log-line">
-              <span class="time">2026-08-30 19:13:27</span> ·
-              <strong>GROUP PRESENCE</strong> · Multiple AE/AP-tagged rooms detected
-            </div>
-            <div class="log-line">
-              <span class="time">2026-08-30 19:15:02</span> ·
-              <strong>DATA VOLATILITY</strong> · High deletion frequency
-            </div>
-            <div class="log-line">
-              <span class="time">2026-08-30 19:18:45</span> ·
-              <strong>IDENTITY CLAIMS</strong> · Self-presented as “protector”
-            </div>
-            <div class="log-line">
-              <span class="time">2026-08-30 19:21:10</span> ·
-              <strong>LEAK EVENT</strong> · Internal dispute reported
-            </div>
-          </div>
-        </div>
+<p>
+The subject maintains presence in several AE/AP‑classified groups, including 920, 3013, FPEDS, AE, P.T.I, CIA, 
+and FEDNATION. These groups are known for high‑risk digital activity, internal disputes, and frequent 
+membership turnover. Within these circles, the subject is allegedly known under the alias 
+<span class="redact">██████████</span> and the operational handle “Terrorism/764,” though this designation remains 
+unverified.
+</p>
 
-        <!-- Charges Section -->
-        <div style="margin-top: 26px;">
-          <div class="section-header">
-            <div>
-              <div class="section-title">Charges / Offense Record</div>
-              <div class="section-sub">Confidential — LEO Access Only</div>
-            </div>
-            <div class="pill alert">Restricted</div>
-          </div>
+<p>
+A recent leak event, attributed to an individual known as “Trident,” resulted in the exposure of 
+<span class="redact">███████████████████</span>’s personal information inside a Telegram group chat. 
+The subject was removed from the group shortly afterward and has since demonstrated signs of uncertainty 
+regarding potential consequences. The leaked material has not yet been released publicly and is reportedly 
+being held pending review by federal authorities. Internal communication suggests that a government 
+email endpoint (<span class="redact">███████████████.gov</span>) is being prepared for formal processing of the case.
+</p>
+</div>
 
-          <table class="charges-table">
-            <tr>
-              <th>Charge #</th>
-              <th>Violation Code</th>
-              <th>Description</th>
-              <th>Level</th>
-              <th>Bond Amount</th>
-              <th>Next Court Date</th>
-            </tr>
+<div class="section">
+<h2>Behavioral Analysis</h2>
+<p>
+The subject’s dual‑role behavior — acting as both “protector” and aggressor — is consistent with 
+patterns observed in digital manipulation cases. Individuals who adopt this posture often leverage 
+trust gained from victims to create dependency, then exploit that dependency for control, intimidation, 
+or extortion. The subject’s repeated claims of innocence, paired with deliberate evidence destruction, 
+suggest a strategic awareness of investigative limitations.
+</p>
 
-            <tr>
-              <td>1</td>
-              <td>FIC-817.568-4</td>
-              <td>FRAUD-IMPERSON-USE POSS ID OF ANOTHER TO HARASS</td>
-              <td>M</td>
-              <td>$0.00</td>
-              <td>6/16/2026 9:00:00 AM</td>
-            </tr>
+<p>
+The subject’s age (<span class="redact">██</span>) introduces additional complexity. Despite being a minor, 
+he demonstrates advanced operational knowledge, including:
+</p>
 
-            <tr>
-              <td>2</td>
-              <td>FIC-815.06-2A</td>
-              <td>ACCESS COMPUTER ELECTRONIC DEVICE WO AUTHORITY</td>
-              <td>F</td>
-              <td>$0.00</td>
-              <td>6/16/2026 9:00:00 AM</td>
-            </tr>
+<ul>
+  <li>Use of multi‑layered Telegram identities</li>
+  <li>Participation in AE/AP‑classified groups</li>
+  <li>Rapid deletion of incriminating content</li>
+  <li>Manipulation of group dynamics to maintain influence</li>
+  <li>Ability to remain untraceable to local law enforcement</li>
+</ul>
 
-            <tr>
-              <td>3</td>
-              <td>FIC-831.01</td>
-              <td>FORGERY OF-ALTER PUBLIC RECORD CERTIFICATE ETC</td>
-              <td>F</td>
-              <td>$0.00</td>
-              <td>6/16/2026 9:00:00 AM</td>
-            </tr>
+<p>
+This level of sophistication is atypical for individuals of similar age and may indicate external 
+influence, mentorship, or prolonged exposure to high‑risk digital environments.
+</p>
+</div>
 
-            <tr>
-              <td>4</td>
-              <td>FIC-817.568-2A</td>
-              <td>FRAUD-IMPERSON-USE POSS ID OF ANOTHER PERSON WO CONSENT</td>
-              <td>F</td>
-              <td>$0.00</td>
-              <td>6/16/2026 9:00:00 AM</td>
-            </tr>
+<div class="section">
+<h2>Group Associations</h2>
+<p>
+The subject is linked to the following groups, all of which are flagged for AE/AP activity:
+</p>
 
-            <tr>
-              <td>5</td>
-              <td>FIC-777.03</td>
-              <td>ACCESSORY AFTER THE FACT — FELONY</td>
-              <td>F</td>
-              <td>$0.00</td>
-              <td>6/16/2026 9:00:00 AM</td>
-            </tr>
-          </table>
-        </div>
-      </div>
+<ul>
+  <li>920</li>
+  <li>3013</li>
+  <li>FPEDS</li>
+  <li>AE</li>
+  <li>P.T.I</li>
+  <li>CIA</li>
+  <li>FEDNATION</li>
+</ul>
 
-      <!-- Side info section -->
-      <div class="section">
-        <div class="section-header">
-          <div>
-            <div class="section-title">Metadata & channels</div>
-            <div class="section-sub">Technical overview</div>
-          </div>
-          <div class="pill">Non-public dataset</div>
-        </div>
+<p>
+These groups frequently engage in disputes, leaks, and retaliatory actions. The subject’s removal from 
+one such group following the Trident leak suggests internal conflict and potential exposure of 
+<span class="redact">███████████████████</span>’s operational identity.
+</p>
+</div>
 
-        <div class="side-card">
-          <div class="side-block">
-            <div class="side-title">Communication footprint</div>
-            <ul class="side-list">
-              <li>
-                <span class="label">Primary client</span>
-                <span class="value">Telegram (multi-device)</span>
-              </li>
-              <li>
-                <span class="label">Retention pattern</span>
-                <span class="value">Aggressive deletion / ephemeral logs</span>
-              </li>
-              <li>
-                <span class="label">Evidence status</span>
-                <span class="value">Pending official collection</span>
-              </li>
-              <li>
-                <span class="label">Public release</span>
-                <span class="value">Not yet published</span>
-              </li>
-            </ul>
-          </div>
+<div class="section">
+<h2>Charges (Fictional Placeholders)</h2>
+<table class="charges-table">
+  <tr>
+    <th>Charge #</th>
+    <th>Violation Code</th>
+    <th>Description</th>
+    <th>Level</th>
+    <th>Bond Amount</th>
+    <th>Next Court Date</th>
+  </tr>
 
-          <div class="side-block">
-            <div class="side-title">Risk indicators</div>
-            <ul class="side-list">
-              <li>
-                <span class="label">Role conflict</span>
-                <span class="value">“Protector” vs. alleged harm</span>
-              </li>
-              <li>
-                <span class="label">Group density</span>
-                <span class="value">High (multi-room presence)</span>
-              </li>
-              <li>
-                <span class="label">Age factor</span>
-                <span class="value"><span class="redact">██████</span></span>
-              </li>
-              <li>
-                <span class="label">Law enforcement</span>
-                <span class="value">Monitoring / investigative interest</span>
-              </li>
-            </ul>
-          </div>
+  <tr>
+    <td>1</td>
+    <td>FIC‑817.568‑4</td>
+    <td>FRAUD‑IMPERSON‑USE POSS ID OF ANOTHER TO HARASS</td>
+    <td>M</td>
+    <td>$0.00</td>
+    <td>6/16/2026 9:00 AM</td>
+  </tr>
 
-          <div class="side-block">
-            <div class="side-title">Disclaimer</div>
-            <p style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
-              This page is a static demonstration of a digital threat intelligence layout.
-              All names, groups, and identifiers are fictional or redacted. Do not use this
-              template to harass, defame, or endanger real individuals.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <tr>
+    <td>2</td>
+    <td>FIC‑815.06‑2A</td>
+    <td>ACCESS COMPUTER ELECTRONIC DEVICE WITHOUT AUTHORITY</td>
+    <td>F</td>
+    <td>$0.00</td>
+    <td>6/16/2026 9:00 AM</td>
+  </tr>
 
-    <div class="footer">
-      <span class="flag">Static html · local report</span>
-      <span class="code">/casefile/v1.2 · generated layout</span>
-    </div>
-  </div>
+  <tr>
+    <td>3</td>
+    <td>FIC‑831.01</td>
+    <td>FORGERY OF / ALTERATION OF PUBLIC RECORD</td>
+    <td>F</td>
+    <td>$0.00</td>
+    <td>6/16/2026 9:00 AM</td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td>FIC‑817.568‑2A</td>
+    <td>FRAUD‑IMPERSON‑USE ID OF ANOTHER WITHOUT CONSENT</td>
+    <td>F</td>
+    <td>$0.00</td>
+    <td>6/16/2026 9:00 AM</td>
+  </tr>
+
+  <tr>
+    <td>5</td>
+    <td>FIC‑777.03</td>
+    <td>ACCESSORY AFTER THE FACT — FELONY</td>
+    <td>F</td>
+    <td>$0.00</td>
+    <td>6/16/2026 9:00 AM</td>
+  </tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Conclusion</h2>
+<p>
+This white paper consolidates current fictional placeholder information regarding 
+<span class="redact">███████████████████</span> and his involvement in AE/AP‑classified digital environments. 
+Further review is pending, and additional redacted materials may be appended upon receipt from 
+<span class="redact">███████████████.gov</span>.  
+All information herein is for internal demonstration purposes only.
+</p>
+</div>
+
 </body>
 </html>

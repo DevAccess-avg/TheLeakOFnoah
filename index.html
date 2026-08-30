@@ -2,216 +2,315 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case of Noah Bennett (AKA OGdickhole and OGterrorism)</title>
 <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
-    background: #ffffff;
-    color: #000000;
-    font-family: "Times New Roman", serif;
-    padding: 40px 60px;
+    background: #d4d0c8;
+    min-height: 100vh;
+    padding: 32px 12px;
+    font-family: "Times New Roman", Times, serif;
+    color: #111;
     line-height: 1.55;
   }
-  h1, h2, h3 {
+
+  .document {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #f9f8f4;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    position: relative;
+    border: 1px solid #999;
+  }
+
+  /* header bar */
+  .top-bar {
+    background: #1a1a1a;
+    color: #f0f0f0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-align: center;
+    padding: 7px 16px;
     text-transform: uppercase;
+  }
+
+  .letterhead {
+    padding: 28px 48px 18px;
+    border-bottom: 3px double #222;
+    text-align: center;
+  }
+
+  .agency {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .division {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
     letter-spacing: 0.08em;
+    margin-bottom: 14px;
   }
-  .redact {
-    background: #000;
-    color: #000;
-    padding: 2px 6px;
-    border-radius: 3px;
+
+  .doc-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0 6px;
+    line-height: 1.25;
   }
-  .section {
-    margin-bottom: 40px;
+
+  .aka {
+    font-size: 13px;
+    font-style: italic;
+    margin-bottom: 10px;
   }
-  .charges-table {
-    width: 100%;
-    border-collapse: collapse;
+
+  .control-line {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
     margin-top: 10px;
-    font-size: 14px;
+    color: #333;
   }
-  .charges-table th {
-    text-align: left;
-    padding: 6px;
-    border-bottom: 2px solid #000;
+
+  .content {
+    padding: 28px 48px 36px;
   }
-  .charges-table td {
-    padding: 6px;
-    border-bottom: 1px solid #000;
+
+  .section-head {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid #444;
+    padding-bottom: 3px;
+    margin: 26px 0 12px;
   }
-  .header-line {
-    width: 100%;
-    height: 2px;
-    background: #000;
-    margin: 20px 0;
+
+  .section-head:first-of-type {
+    margin-top: 0;
+  }
+
+  p {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  .redacted {
+    background: #0d0d0d;
+    color: #0d0d0d;
+    padding: 0 2px;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+
+  .indent {
+    padding-left: 1.4em;
+  }
+
+  .notice {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5px;
+    border: 1px solid #333;
+    padding: 10px 14px;
+    margin: 22px 0;
+    background: #f0efe8;
+    line-height: 1.45;
+  }
+
+  .footer-block {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #666;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #222;
+  }
+
+  .control-stamp {
+    margin-top: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.5;
+    border-top: 1px dashed #888;
+    padding-top: 12px;
+  }
+
+  .page-footer {
+    background: #eee;
+    border-top: 1px solid #aaa;
+    padding: 8px 48px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: #333;
+  }
+
+  @media (max-width: 640px) {
+    .letterhead, .content { padding-left: 24px; padding-right: 24px; }
+    .page-footer { padding-left: 24px; padding-right: 24px; flex-direction: column; gap: 4px; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .document { box-shadow: none; border: none; }
   }
 </style>
 </head>
 <body>
+  <div class="document">
 
-<h1>Digital Operations Unit — White Paper</h1>
-<div class="header-line"></div>
+    <div class="top-bar">Law Enforcement Sensitive — For Official Use Only</div>
 
-<h2>Case File: DO‑███‑2026‑███</h2>
-<h3>Subject: <span class="redact">███████████████████</span></h3>
+    <div class="letterhead">
+      <div class="agency">Federal Bureau of Investigation</div>
+      <div class="division">Cyber Division &nbsp;·&nbsp; Internet Crime Complaint Center Coordination</div>
+      <div class="doc-title">Case of Noah Bennett</div>
+      <div class="aka">(AKA OGdickhole and OGterrorism)</div>
+      <div class="control-line">
+        Document Control No. <span class="redacted">████-CYB-2026-████</span><br>
+        Date of Preparation: 30 August 2026 &nbsp;|&nbsp; Status: Internal Working Copy
+      </div>
+    </div>
 
-<div class="section">
-<h2>Executive Summary</h2>
-<p>
-This white paper outlines the behavioral patterns, digital activity, and operational inconsistencies 
-associated with the subject known internally as <span class="redact">██████████</span>. 
-Although the subject publicly presents himself as a protector — someone who intervenes in online extortion cases 
-and claims to “help victims escape dangerous actors” — internal analysis suggests a contradictory pattern. 
-Evidence indicates that the subject has engaged in both sides of the extortion dynamic, targeting not only 
-extortionists but also innocent individuals he previously claimed to assist.
-</p>
+    <div class="content">
 
-<p>
-The subject’s operational footprint spans multiple encrypted platforms, primarily Telegram, where he utilizes 
-aggressive deletion practices to eliminate message history, media, and transactional logs. This behavior 
-significantly complicates forensic reconstruction and is believed to be intentional. The subject frequently 
-asserts that “nothing can be proven,” citing Telegram’s ephemeral nature and his own deletion habits.
-</p>
+      <div class="notice">
+        This document is controlled by the Federal Bureau of Investigation, Cyber Division, 
+        in coordination with partner cybersecurity and internet crime investigative components. 
+        It is not authorized for public release. Any copy circulating outside official channels 
+        remains subject to the original control markings and distribution restrictions.
+      </div>
 
-<p>
-The subject maintains presence in several AE/AP‑classified groups, including 920, 3013, FPEDS, AE, P.T.I, CIA, 
-and FEDNATION. These groups are known for high‑risk digital activity, internal disputes, and frequent 
-membership turnover. Within these circles, the subject is allegedly known under the alias 
-<span class="redact">██████████</span> and the operational handle “Terrorism/764,” though this designation remains 
-unverified.
-</p>
+      <div class="section-head">1. Subject Identification</div>
+      <p>
+        Subject is identified as Noah Bennett, age approximately fifteen years. 
+        Online identifiers associated with the subject include OGdickhole, OGterrorism, 
+        Terrorism, and 764. These handles have been observed across multiple private 
+        Telegram groups and related closed communities.
+      </p>
+      <p>
+        Residential information circulated in restricted channels has been recorded as 
+        <span class="redacted">████████████████████████████████████████</span>. 
+        This data has not been independently confirmed through standard verification 
+        procedures at the time of this writing and is retained solely for investigative 
+        continuity.
+      </p>
 
-<p>
-A recent leak event, attributed to an individual known as “Trident,” resulted in the exposure of 
-<span class="redact">███████████████████</span>’s personal information inside a Telegram group chat. 
-The subject was removed from the group shortly afterward and has since demonstrated signs of uncertainty 
-regarding potential consequences. The leaked material has not yet been released publicly and is reportedly 
-being held pending review by federal authorities. Internal communication suggests that a government 
-email endpoint (<span class="redact">███████████████.gov</span>) is being prepared for formal processing of the case.
-</p>
-</div>
+      <div class="section-head">2. Dual Online Role</div>
+      <p>
+        Activity attributed to the subject presents two concurrent postures. In open 
+        interactions the subject appears as an individual offering protection and recovery 
+        assistance to persons who report online extortion or targeted harassment. These 
+        contacts occur primarily inside private Telegram groups and direct message threads.
+      </p>
+      <p>
+        Concurrent reporting from the same environments indicates that the subject has also 
+        directed pressure and coercive activity against both known extortion actors and, 
+        in separate instances, against individuals who had previously received assistance. 
+        The practical result is that persons seeking help have later found themselves without 
+        recoverable records of the exchanges.
+      </p>
+      <p>
+        Operational security practices linked to the subject center on the use of Telegram. 
+        Messages, media, and membership records are deleted after activity concludes. 
+        Individuals who later attempt to preserve evidence report that no usable residual 
+        material remains on their devices or in accessible chat histories. Statements 
+        attributed to the subject assert that no actionable proof exists because the activity 
+        occurred entirely within Telegram and was subsequently erased.
+      </p>
 
-<div class="section">
-<h2>Behavioral Analysis</h2>
-<p>
-The subject’s dual‑role behavior — acting as both “protector” and aggressor — is consistent with 
-patterns observed in digital manipulation cases. Individuals who adopt this posture often leverage 
-trust gained from victims to create dependency, then exploit that dependency for control, intimidation, 
-or extortion. The subject’s repeated claims of innocence, paired with deliberate evidence destruction, 
-suggest a strategic awareness of investigative limitations.
-</p>
+      <div class="section-head">3. Group Affiliations</div>
+      <p>
+        The subject has been associated with a series of online collectives that describe 
+        themselves as AE (anti-extortion) or AP (anti-predator) oriented. Named groups include:
+      </p>
+      <p class="indent">
+        920 &nbsp;·&nbsp; 3013 &nbsp;·&nbsp; FPEDS &nbsp;·&nbsp; AE &nbsp;·&nbsp; P.T.I &nbsp;·&nbsp; CIA &nbsp;·&nbsp; FEDNATION
+      </p>
+      <p>
+        While these collectives present a protective or investigative public posture, 
+        internal accounts describe significant overlap between defensive language and 
+        offensive operations. The subject is reported to maintain an undercover presence 
+        within these spaces while also operating under the Terrorism / 764 identity 
+        recognized in broader “com” circles.
+      </p>
 
-<p>
-The subject’s age (<span class="redact">██</span>) introduces additional complexity. Despite being a minor, 
-he demonstrates advanced operational knowledge, including:
-</p>
+      <div class="section-head">4. Recent Compromise</div>
+      <p>
+        The subject was removed from a private Telegram group following the circulation 
+        of materials attributed to an individual known as Trident. Trident is described 
+        by multiple sources as an active extortion actor with documented personal animosity 
+        toward the subject. The circulated materials reportedly contain residential data 
+        and logs or screenshots purporting to document prior activity.
+      </p>
+      <p>
+        At the time of removal the subject is understood to have lacked full awareness of 
+        the scope of the material already shared. Distribution of the files remains limited 
+        to closed channels. No primary evidentiary packages have been posted to open web 
+        platforms or mainstream outlets.
+      </p>
+      <p>
+        Any residual materials still held by former associates or affected individuals are 
+        expected to be collected through formal channels before any broader dissemination 
+        occurs.
+      </p>
 
-<ul>
-  <li>Use of multi‑layered Telegram identities</li>
-  <li>Participation in AE/AP‑classified groups</li>
-  <li>Rapid deletion of incriminating content</li>
-  <li>Manipulation of group dynamics to maintain influence</li>
-  <li>Ability to remain untraceable to local law enforcement</li>
-</ul>
+      <div class="section-head">5. Current Posture and Coordination</div>
+      <p>
+        Despite the volume of attributed activity, conventional open-source trails have 
+        historically been limited. Age of the subject, reliance on ephemeral messaging, 
+        and systematic deletion practices have restricted the availability of durable records.
+      </p>
+      <p>
+        A dedicated intake address on a government domain is being prepared to receive any 
+        remaining materials. Coordination continues between FBI Cyber Division components 
+        and partner cybersecurity investigative units. The subject’s precise awareness of 
+        timeline or scope of any forthcoming action cannot be confirmed from available 
+        reporting.
+      </p>
+      <p>
+        This working copy is a narrative summary only. It does not constitute a completed 
+        investigative product, charging document, or formal finding. Identifying details 
+        beyond those already present in the restricted channels referenced above have been 
+        withheld or redacted.
+      </p>
 
-<p>
-This level of sophistication is atypical for individuals of similar age and may indicate external 
-influence, mentorship, or prolonged exposure to high‑risk digital environments.
-</p>
-</div>
+      <div class="footer-block">
+        <p style="margin-bottom: 8px;"><strong>Document Control Statement</strong></p>
+        <p style="font-size: 12.5px; margin-bottom: 0;">
+          This document remains under the control of the Federal Bureau of Investigation, 
+          Cyber Division, and associated cybersecurity investigative components. 
+          Reproduction, further distribution, or public posting without explicit authorization 
+          is prohibited. Classification and handling restrictions remain in force regardless 
+          of any unauthorized circulation that may occur.
+        </p>
+      </div>
 
-<div class="section">
-<h2>Group Associations</h2>
-<p>
-The subject is linked to the following groups, all of which are flagged for AE/AP activity:
-</p>
+      <div class="control-stamp">
+        Prepared for internal coordination use only.<br>
+        Handling: Law Enforcement Sensitive / For Official Use Only<br>
+        Originating Component: FBI Cyber Division — Internet Crime Coordination<br>
+        Partner Review: Cybersecurity investigative elements (as required)
+      </div>
 
-<ul>
-  <li>920</li>
-  <li>3013</li>
-  <li>FPEDS</li>
-  <li>AE</li>
-  <li>P.T.I</li>
-  <li>CIA</li>
-  <li>FEDNATION</li>
-</ul>
+    </div>
 
-<p>
-These groups frequently engage in disputes, leaks, and retaliatory actions. The subject’s removal from 
-one such group following the Trident leak suggests internal conflict and potential exposure of 
-<span class="redact">███████████████████</span>’s operational identity.
-</p>
-</div>
+    <div class="page-footer">
+      <span>Case of Noah Bennett (AKA OGdickhole and OGterrorism)</span>
+      <span>Controlled Document — Not for Public Release</span>
+    </div>
 
-<div class="section">
-<h2>Charges (Fictional Placeholders)</h2>
-<table class="charges-table">
-  <tr>
-    <th>Charge #</th>
-    <th>Violation Code</th>
-    <th>Description</th>
-    <th>Level</th>
-    <th>Bond Amount</th>
-    <th>Next Court Date</th>
-  </tr>
-
-  <tr>
-    <td>1</td>
-    <td>FIC‑817.568‑4</td>
-    <td>FRAUD‑IMPERSON‑USE POSS ID OF ANOTHER TO HARASS</td>
-    <td>M</td>
-    <td>$0.00</td>
-    <td>6/16/2026 9:00 AM</td>
-  </tr>
-
-  <tr>
-    <td>2</td>
-    <td>FIC‑815.06‑2A</td>
-    <td>ACCESS COMPUTER ELECTRONIC DEVICE WITHOUT AUTHORITY</td>
-    <td>F</td>
-    <td>$0.00</td>
-    <td>6/16/2026 9:00 AM</td>
-  </tr>
-
-  <tr>
-    <td>3</td>
-    <td>FIC‑831.01</td>
-    <td>FORGERY OF / ALTERATION OF PUBLIC RECORD</td>
-    <td>F</td>
-    <td>$0.00</td>
-    <td>6/16/2026 9:00 AM</td>
-  </tr>
-
-  <tr>
-    <td>4</td>
-    <td>FIC‑817.568‑2A</td>
-    <td>FRAUD‑IMPERSON‑USE ID OF ANOTHER WITHOUT CONSENT</td>
-    <td>F</td>
-    <td>$0.00</td>
-    <td>6/16/2026 9:00 AM</td>
-  </tr>
-
-  <tr>
-    <td>5</td>
-    <td>FIC‑777.03</td>
-    <td>ACCESSORY AFTER THE FACT — FELONY</td>
-    <td>F</td>
-    <td>$0.00</td>
-    <td>6/16/2026 9:00 AM</td>
-  </tr>
-</table>
-</div>
-
-<div class="section">
-<h2>Conclusion</h2>
-<p>
-This white paper consolidates current fictional placeholder information regarding 
-<span class="redact">███████████████████</span> and his involvement in AE/AP‑classified digital environments. 
-Further review is pending, and additional redacted materials may be appended upon receipt from 
-<span class="redact">███████████████.gov</span>.  
-All information herein is for internal demonstration purposes only.
-</p>
-</div>
-
+  </div>
 </body>
 </html>

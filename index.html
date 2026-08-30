@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Threat Intelligence Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #05060a;
+      --bg-alt: #0b0f18;
+      --accent: #3cf0ff;
+      --accent-soft: rgba(60, 240, 255, 0.2);
+      --text-main: #e9edf7;
+      --text-muted: #8b93a7;
+      --danger: #ff4b6b;
+      --ok: #4bffb3;
+      --border: #1a2235;
+      --card-radius: 14px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #101528 0, #05060a 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(145deg, #05060a 0, #0b0f18 40%, #05060a 100%);
+      border-radius: 24px;
+      border: 1px solid #151a26;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: linear-gradient(90deg, #05060a 0, #0b0f18 60%, #05060a 100%);
+      border-bottom: 1px solid #151a26;
+    }
+
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+
+    .top-title {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      background: radial-gradient(circle at top, rgba(60, 240, 255, 0.12), transparent 60%);
+    }
+
+    .content {
+      padding: 26px 26px 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 840px) {
+      .content { grid-template-columns: 1fr; }
+    }
+
+    .section {
+      background: radial-gradient(circle at top left, #101528 0, #05060a 55%);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .charges-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .charges-table th {
+      text-align: left;
+      padding: 6px 4px;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #1a2235;
+    }
+
+    .charges-table td {
+      padding: 6px 4px;
+      border-bottom: 1px dashed #1a2235;
+      color: var(--text-main);
+      font-family: var(--mono);
+    }
+
+    .footer {
+      padding: 10px 22px 16px;
+      border-top: 1px solid #151a26;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer span.code { font-family: var(--mono); color: var(--accent); }
+    .footer span.flag { text-transform: uppercase; letter-spacing: 0.16em; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <span class="top-title">Digital Threat Intelligence Console</span>
+      </div>
+      <span class="badge">Case File · Static Report</span>
+    </div>
+
+    <div class="content">
+      <!-- Main case section -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Subject overview</div>
+            <div class="section-sub">Profile snapshot</div>
+          </div>
+          <div class="pill alert">Status: Under active review</div>
+        </div>
+
+        <h1>Subject: [Alias / Handle]</h1>
+        <p class="tagline">
+          This static report summarizes alleged online activity, group presence, and communication patterns.
+          All identifiers below are placeholders and must be replaced with fictional or anonymized data.
+        </p>
+
+        <!-- Charges Section -->
+        <div class="section-header" style="margin-top: 22px;">
+          <div>
+            <div class="section-title">Charges / Offense Log</div>
+            <div class="section-sub">Structured Record</div>
+          </div>
+        </div>
+
+        <table class="charges-table">
+          <tr>
+            <th>Charge #</th>
+            <th>Violation Code</th>
+            <th>Description</th>
+            <th>Level</th>
+            <th>Bond</th>
+            <th>Next Court Date</th>
+          </tr>
+
+          <!-- Example fictional charges -->
+          <tr>
+            <td>1</td>
+            <td>000.000-A</td>
+            <td>UNAUTHORIZED DIGITAL ACCESS — DATA INTERFERENCE</td>
+            <td>F</td>
+            <td>$0.00</td>
+            <td>Pending</td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>000.000-B</td>
+            <td>IMPROPER USE OF ENCRYPTED COMMUNICATION CHANNELS</td>
+            <td>M</td>
+            <td>$0.00</td>
+            <td>Pending</td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>000.000-C</td>
+            <td>DATA DESTRUCTION — EPHEMERAL MESSAGE PURGING</td>
+            <td>F</td>
+            <td>$0.00</td>
+            <td>Pending</td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>000.000-D</td>
+            <td>IDENTITY MISREPRESENTATION IN DIGITAL GROUPS</td>
+            <td>M</td>
+            <td>$0.00</td>
+            <td>Pending</td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td>000.000-E</td>
+            <td>UNVERIFIED LEAK EVENT — INTERNAL DISPUTE</td>
+            <td>F</td>
+            <td>$0.00</td>
+            <td>Pending</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Side metadata -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Metadata & channels</div>
+            <div class="section-sub">Technical overview</div>
+          </div>
+          <div class="pill">Non-public dataset</div>
+        </div>
+
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+          All information displayed is fictional and intended for demonstration of a case-file layout only.
+          Replace placeholder values with anonymized or non-harmful content.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="flag">Static html · local report</span>
+      <span class="code">/casefile/v1.1 · generated layout</span>
+    </div>
+  </div>
+</body>
+</html>
